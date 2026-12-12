@@ -84,17 +84,29 @@
   }
   function updateBasket() {
     $('#enquiry-preview').textContent=draftText();
-    const count=Number(Number(getValue('eggs'))>0)+Number(Number(getValue('birds'))>0);
-    $$('.basket-count').forEach(el=>{el.textContent=String(count);el.hidden=!count;});
+    const eggs=Number(getValue('eggs')),birds=Number(getValue('birds'));
+    const quantities=[];
+    if(eggs)quantities.push(`${eggs} eggs`);
+    if(birds)quantities.push(`${birds} ${birds===1?'bird':'birds'}`);
+    $$('.basket-count').forEach(el=>{el.textContent=quantities.join(' · ');el.hidden=quantities.length===0;});
+    $$('[data-open-basket]').forEach(el=>el.setAttribute('aria-label',`My farm basket${quantities.length?', '+quantities.join(' and '):', empty'}`));
+    $('#note-count').textContent=`${$('#basket-note').value.length}/500`;
+    resizeNote();
     if(whatsapp) $('#whatsapp-enquiry').href=`https://wa.me/${whatsapp}?text=${encodeURIComponent(draftText())}`;
     status.textContent='';
   }
-  let basketTouched=false;
-  form.addEventListener('input',()=>{basketTouched=true;updateBasket();});
+  function resizeNote(){
+    const note=$('#basket-note');
+    if(!dialog.open)return;
+    note.style.height='auto';
+    note.style.height=Math.min(220,Math.max(112,note.scrollHeight))+'px';
+  }
+  form.addEventListener('input',updateBasket);
+  $('#clear-basket').addEventListener('click',()=>{form.reset();updateBasket();status.textContent='Basket cleared. No products selected.';});
   function openBasket(product) {
-    if(product==='birds') { $('input[name="birds"][value="1"]').checked=true;if(!basketTouched)$('input[name="eggs"][value="0"]').checked=true; }
+    if(product==='birds'&&Number(getValue('birds'))===0)$('input[name="birds"][value="1"]').checked=true;
     if(product==='eggs'&&Number(getValue('eggs'))===0)$('input[name="eggs"][value="12"]').checked=true;
-    updateBasket();closeMenu();dialog.showModal();document.body.classList.add('modal-open');
+    updateBasket();closeMenu();if(!dialog.open)dialog.showModal();document.body.classList.add('modal-open');requestAnimationFrame(resizeNote);
   }
   $$('[data-open-basket]').forEach(el=>el.addEventListener('click',()=>openBasket()));
   $$('[data-basket-product]').forEach(el=>el.addEventListener('click',()=>openBasket(el.dataset.basketProduct)));
@@ -104,6 +116,7 @@
   form.addEventListener('submit',async e=>{e.preventDefault();try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(draftText());status.textContent='Enquiry copied. Nothing has been sent or ordered.';}catch(_){status.textContent='Copy is unavailable in this browser. Use “Save as a note” to download your enquiry.';}});
   $('#download-enquiry').addEventListener('click',()=>{const blob=new Blob([draftText()+'\n'],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hen-and-harvest-enquiry.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Enquiry saved on your device. Nothing has been sent or ordered.';});
   if(whatsapp){$('#whatsapp-enquiry').hidden=false;$('#contact-note').textContent='You can send this enquiry on WhatsApp. Availability and prices must be confirmed by the farm.';}
+  updateBasket();
   // Hatch animation: user-triggered, closable, keyboard accessible, and silent.
   const overlay=$('#hatch-overlay');let lastFocus=null;
   function burst(){if(paused)return;for(let i=0;i<18;i++){const el=document.createElement('i');el.className='hatch-burst';const a=(Math.PI*2*i)/18;el.style.setProperty('--tx',`${Math.cos(a)*(100+Math.random()*80)}px`);el.style.setProperty('--ty',`${Math.sin(a)*110-45}px`);el.style.setProperty('--angle',`${i*39}deg`);el.style.background=['#efcc65','#789456','#e5b792'][i%3];overlay.append(el);setTimeout(()=>el.remove(),1400);}}

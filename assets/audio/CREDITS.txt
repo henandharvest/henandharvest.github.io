@@ -1,0 +1,20 @@
+Hen & Harvest optional farm ambience
+
+hens.mp3
+Shortened edit: "chicken-clucking-shortened.mp3" by sampa.sp.br
+https://freesound.org/people/sampa.sp.br/sounds/155145/
+Based on "Chicken Clucking.wav" by Angel_Perez_Grandi (formerly gelo_papas)
+https://freesound.org/people/Angel_Perez_Grandi/sounds/49805/
+The underlying recording is licensed under Creative Commons Attribution 4.0:
+https://creativecommons.org/licenses/by/4.0/
+The editor's CC0 declaration does not remove attribution required for the underlying recording.
+Changes for this website: use of the shortened MP3 preview, gentle 0.2-second edge fades applied in memory, adjustable playback volume and looping. No endorsement is implied.
+
+chicks.mp3
+"Baby Chicks Chirping, Rustling, and Pecking" by YostPeter
+https://freesound.org/people/YostPeter/sounds/468451/
+Creative Commons CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+MP3 preview served from Freesound. Gentle 0.2-second edge fades are applied in memory for looping; volume and mixing are visitor-controlled. No endorsement is implied.
+
+Recordings are self-hosted and fetched only after the visitor enables sounds.
