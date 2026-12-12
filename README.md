@@ -2,7 +2,9 @@
 
 A responsive, animated website for a planned egg-and-desi poultry farm in Andhra Pradesh.
 
-Intended GitHub Pages URL: https://mithungowda123.github.io/hen-and-harvest/
+Website: https://henandharvest.github.io/
+
+Repository: https://github.com/henandharvest/henandharvest.github.io
 
 ## Experience
 
@@ -23,7 +25,7 @@ Use HTTP to see the real-time 3D scene. Opening `index.html` directly still work
 
 ## GitHub Pages
 
-The publishing source is `main` → `/ (root)`. Every commit to `main` triggers GitHub's Pages deployment once this source is enabled in Settings → Pages. `index.html` and `.nojekyll` are at the repository root. All assets are relative-path compatible with `/hen-and-harvest/`.
+The publishing source is `main` → `/ (root)`. Every commit to `main` triggers GitHub's Pages deployment once this source is enabled in Settings → Pages. `index.html` and `.nojekyll` are at the repository root. All assets use relative paths and support the organization-site root at `/`.
 
 Official source configuration: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
